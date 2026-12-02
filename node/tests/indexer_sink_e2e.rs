@@ -395,7 +395,9 @@ fn local_node_recovers_a_missing_journal_by_replaying_a_babe_sealed_block() {
 fn create_manual_block(address: std::net::SocketAddr) {
     let body =
         br#"{"jsonrpc":"2.0","id":1,"method":"engine_createBlock","params":[true,true,null]}"#;
-    for _ in 0..100 {
+    // Allow enough startup headroom for debug Wasmtime compilation under CI load
+    // with the node's bounded default Rayon worker pool.
+    for _ in 0..300 {
         if let Ok(mut stream) = TcpStream::connect_timeout(&address, Duration::from_millis(200)) {
             let request = format!(
                 "POST / HTTP/1.1\r\nHost: {address}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",

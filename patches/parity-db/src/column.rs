@@ -400,11 +400,11 @@ impl HashColumn {
 		hash_key(key, &self.salt, self.uniform_keys, self.db_version)
 	}
 
-	pub fn flush(&self) -> Result<()> {
+	pub fn flush(&self, release_pages: bool) -> Result<()> {
 		let tables = self.tables.read();
-		tables.index.flush()?;
+		tables.index.flush(release_pages)?;
 		for t in tables.value.iter() {
-			t.flush()?;
+			t.flush(release_pages)?;
 		}
 		Ok(())
 	}
@@ -1250,10 +1250,10 @@ impl Column {
 		}
 	}
 
-	pub fn flush(&self) -> Result<()> {
+	pub fn flush(&self, release_pages: bool) -> Result<()> {
 		match self {
-			Column::Hash(column) => column.flush(),
-			Column::Tree(column) => column.flush(),
+			Column::Hash(column) => column.flush(release_pages),
+			Column::Tree(column) => column.flush(release_pages),
 		}
 	}
 

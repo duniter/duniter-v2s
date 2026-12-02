@@ -545,6 +545,24 @@ tests_parity_db:
     - ./scripts/cargo_with_vendor.sh test --manifest-path patches/parity-db/Cargo.toml
     - ./scripts/cargo_with_vendor.sh test --manifest-path patches/parity-db/compatibility-tests/Cargo.toml
 
+tests_sp_trie:
+  extends:
+    - .env
+    - .with_dependencies
+  stage: tests
+  rules:
+    - if: '$CI_MERGE_REQUEST_ID || $CI_COMMIT_BRANCH == "master"'
+      changes:
+        - patches/sp-trie/**/*
+        - Cargo.toml
+        - Cargo.lock
+        - .gitlab-ci.yml
+    - when: never
+  variables:
+    CARGO_TARGET_DIR: target/sp-trie
+  script:
+    - ./scripts/cargo_with_vendor.sh test --manifest-path patches/sp-trie/Cargo.toml
+
 tests_cucumber:
   extends: .tests_template
   script:

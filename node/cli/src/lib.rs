@@ -17,7 +17,7 @@
 //! Shared definition of Duniter daemon arguments.
 
 #[derive(Debug, clap::Parser)]
-#[command(name = "duniter", mut_arg("trie_cache_size", |arg| arg.default_value("536870912")))]
+#[command(name = "duniter", mut_arg("trie_cache_size", |arg| arg.default_value("134217728")))]
 pub struct RunOptions {
     /// substrate base options
     #[clap(flatten)]

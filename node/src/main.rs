@@ -31,6 +31,7 @@ mod service;
 pub(crate) mod cli;
 mod command;
 mod endpoint_gossip;
+mod memory;
 mod rpc;
 
 fn main() -> sc_cli::Result<()> {

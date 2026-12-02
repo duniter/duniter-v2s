@@ -599,10 +599,16 @@ impl IndexTable {
 		Ok(())
 	}
 
-	pub fn flush(&self) -> Result<()> {
+	pub fn flush(&self, release_pages: bool) -> Result<()> {
 		if let Some(map) = &*self.map.read() {
 			// Flush everything except stats.
 			try_io!(map.flush_range(META_SIZE, map.len() - META_SIZE));
+			#[cfg(target_os = "linux")]
+			if release_pages {
+				crate::file::release_mapping(map, map.len());
+			}
+			#[cfg(not(target_os = "linux"))]
+			let _ = release_pages;
 		}
 		Ok(())
 	}

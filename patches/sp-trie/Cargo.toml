@@ -1,0 +1,99 @@
+[package]
+name = "sp-trie"
+version = "43.0.0"
+authors = ["Parity Technologies <admin@parity.io>"]
+description = "Patricia trie stuff using a parity-scale-codec node format"
+repository = "https://github.com/paritytech/polkadot-sdk.git"
+license = "Apache-2.0"
+edition = "2021"
+homepage = "https://paritytech.github.io/polkadot-sdk/"
+documentation = "https://docs.rs/sp-trie"
+readme = "README.md"
+
+
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[[bench]]
+name = "bench"
+harness = false
+
+[dependencies]
+ahash = { version = "0.8.2", optional = true }
+codec = { version = "3.7.5", default-features = false, package = "parity-scale-codec" }
+foldhash = { version = "0.1.5", default-features = false }
+hash-db = { version = "0.16.0", default-features = false }
+hashbrown = { version = "0.15.3" }
+memory-db = { version = "0.34.0", default-features = false }
+nohash-hasher = { version = "0.2.0", optional = true }
+parking_lot = { version = "0.12.1", default-features = true, optional = true }
+prometheus-endpoint = { default-features = true, package = "substrate-prometheus-endpoint", git = "https://github.com/duniter/duniter-polkadot-sdk", branch = "duniter-substrate-v1.22.3", optional = true }
+rand = { version = "0.8.5", default-features = true, optional = true }
+scale-info = { version = "2.11.6", default-features = false, features = ["derive"] }
+schnellru = { version = "0.2.3", optional = true }
+sp-core = { default-features = false, git = "https://github.com/duniter/duniter-polkadot-sdk", branch = "duniter-substrate-v1.22.3" }
+sp-externalities = { default-features = false, git = "https://github.com/duniter/duniter-polkadot-sdk", branch = "duniter-substrate-v1.22.3" }
+thiserror = { version = "1.0.64", optional = true }
+tracing = { version = "0.1.37", default-features = true, optional = true }
+trie-db = { version = "0.31.0", default-features = false }
+trie-root = { version = "0.18.0", default-features = false }
+
+[dev-dependencies]
+array-bytes = { version = "6.2.2", default-features = true }
+criterion = { version = "0.5.1", default-features = true }
+sp-runtime = { default-features = true, git = "https://github.com/duniter/duniter-polkadot-sdk", branch = "duniter-substrate-v1.22.3" }
+trie-bench = { version = "0.42.1" }
+trie-standardmap = { version = "0.16.0" }
+
+[features]
+default = ["std"]
+std = [
+	"ahash",
+	"codec/std",
+	"foldhash/std",
+	"hash-db/std",
+	"memory-db/std",
+	"nohash-hasher",
+	"parking_lot",
+	"prometheus-endpoint",
+	"rand",
+	"scale-info/std",
+	"schnellru",
+	"sp-core/std",
+	"sp-externalities/std",
+	"thiserror",
+	"tracing",
+	"trie-db/std",
+	"trie-root/std",
+]
+
+[lints.rust]
+suspicious_double_ref_op = { level = "allow", priority = 2 }
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(build_opt_level, values(\"3\"))", "cfg(build_profile, values(\"debug\", \"release\"))", "cfg(enable_alloc_error_handler)", "cfg(fuzzing)", "cfg(ignore_flaky_test)", "cfg(substrate_runtime)"] }
+
+[lints.clippy]
+all = { level = "allow", priority = 0 }
+bind_instead_of_map = { level = "allow", priority = 2 }
+borrowed-box = { level = "allow", priority = 2 }
+complexity = { level = "warn", priority = 1 }
+correctness = { level = "warn", priority = 1 }
+default_constructed_unit_structs = { level = "allow", priority = 2 }
+derivable_impls = { level = "allow", priority = 2 }
+eq_op = { level = "allow", priority = 2 }
+erasing_op = { level = "allow", priority = 2 }
+extra-unused-type-parameters = { level = "allow", priority = 2 }
+identity-op = { level = "allow", priority = 2 }
+if-same-then-else = { level = "allow", priority = 2 }
+needless-lifetimes = { level = "allow", priority = 2 }
+needless_option_as_deref = { level = "allow", priority = 2 }
+nonminimal-bool = { level = "allow", priority = 2 }
+option-map-unit-fn = { level = "allow", priority = 2 }
+stable_sort_primitive = { level = "allow", priority = 2 }
+too-many-arguments = { level = "allow", priority = 2 }
+type_complexity = { level = "allow", priority = 2 }
+unit_arg = { level = "allow", priority = 2 }
+unnecessary_cast = { level = "allow", priority = 2 }
+useless_conversion = { level = "allow", priority = 2 }
+while_immutable_condition = { level = "allow", priority = 2 }
+zero-prefixed-literal = { level = "allow", priority = 2 }

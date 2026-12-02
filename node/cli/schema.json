@@ -1768,7 +1768,7 @@
       "allow_hyphen_values": false,
       "conflicts": [],
       "default_values": [
-        "536870912"
+        "134217728"
       ],
       "env": "DUNITER_TRIE_CACHE_SIZE",
       "flag": "trie-cache-size",

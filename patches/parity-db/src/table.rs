@@ -1028,8 +1028,8 @@ impl ValueTable {
 		Ok(())
 	}
 
-	pub fn flush(&self) -> Result<()> {
-		self.file.flush()
+	pub fn flush(&self, release_pages: bool) -> Result<()> {
+		self.file.flush(release_pages)
 	}
 
 	fn ref_size(&self) -> usize {

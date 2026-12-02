@@ -398,6 +398,18 @@ pub fn run() -> sc_cli::Result<()> {
             You can enable it with `--features runtime-benchmarks`."
             .into()),
         None => {
+            // Wasmtime compiles runtime functions on Rayon's global pool. Compiler scratch
+            // allocations on idle workers can stay resident for the lifetime of the node.
+            if std::env::var_os("RAYON_NUM_THREADS").is_none_or(|value| value.is_empty())
+                && std::env::var_os("RAYON_RS_NUM_CPUS").is_none_or(|value| value.is_empty())
+            {
+                let workers =
+                    std::thread::available_parallelism().map_or(1, |count| count.get().min(4));
+                rayon::ThreadPoolBuilder::new()
+                    .num_threads(workers)
+                    .build_global()
+                    .map_err(|err| format!("failed to initialize the node's Rayon pool: {err}"))?;
+            }
             let runner = cli.create_runner(&cli.options.run)?;
             let duniter_options: DuniterConfigExtension = cli.options.duniter_options;
             runner.run_node_until_exit(|mut config| async move {

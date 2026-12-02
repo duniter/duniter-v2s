@@ -724,6 +724,22 @@ where
             metrics,
         })?;
 
+    if config.trie_cache_maximum_size.is_some()
+        || cfg!(all(target_os = "linux", target_env = "gnu"))
+    {
+        use sc_client_api::HeaderBackend;
+        let client = client.clone();
+        task_manager.spawn_handle().spawn(
+            "post-sync-memory-reclamation",
+            None,
+            crate::memory::watch_sync(
+                sync_service.clone(),
+                move || client.info().best_number,
+                backend.clone(),
+            ),
+        );
+    }
+
     // aliases
     let role = config.role;
     let indexer_requires_network_sync_target =

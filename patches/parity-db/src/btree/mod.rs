@@ -188,10 +188,10 @@ impl BTreeTable {
 		Column::get_value(key, address, btree, log)
 	}
 
-	pub fn flush(&self) -> Result<()> {
+	pub fn flush(&self, release_pages: bool) -> Result<()> {
 		let tables = self.tables.read();
 		for t in tables.iter() {
-			t.flush()?;
+			t.flush(release_pages)?;
 		}
 		Ok(())
 	}
@@ -202,7 +202,7 @@ impl BTreeTable {
 			return Ok(None)
 		}
 		let record_id = 0; // lifetime of Btree is the query, so no invalidate.
-				   // keeping log locked when parsing tree.
+					 // keeping log locked when parsing tree.
 		let tree = BTree::new(Some(btree_header.root), btree_header.depth, record_id);
 		tree.get(key, values, log)
 	}

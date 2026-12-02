@@ -89,3 +89,81 @@ fn sync_shutdown_skips_cleanup_backlog() {
 fn async_shutdown_skips_cleanup_backlog() {
 	shutdown_skips_cleanup_wait(false);
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn idle_flush_preserves_hash_and_btree_columns_across_reopen() {
+	let dir = tempdir().unwrap();
+	let mut options = Options::with_columns(dir.path(), 2);
+	options.columns[1].btree_index = true;
+	options.with_background_thread = false;
+
+	{
+		let db = Db::open_or_create(&options).unwrap();
+		let mut tx = Vec::new();
+		for i in 0u32..128 {
+			let key = format!("key-{i:04}").into_bytes();
+			let val = vec![(i % 251) as u8; 512];
+			tx.push((0u8, key.clone(), Some(val.clone())));
+			tx.push((1u8, key, Some(val)));
+		}
+		db.commit(tx).unwrap();
+		while db.inner.process_commits().unwrap() {}
+		while db.inner.process_reindex().unwrap() {}
+		let _ = db.inner.log.flush_one(0).unwrap();
+		while db.inner.enact_logs(false).unwrap() {}
+		while db.inner.clean_logs().unwrap() {}
+
+		for column in &db.inner.columns {
+			column.flush(true).unwrap();
+		}
+
+		for i in 0u32..128 {
+			let key = format!("key-{i:04}").into_bytes();
+			let expected = vec![(i % 251) as u8; 512];
+			assert_eq!(db.get(0, &key).unwrap(), Some(expected.clone()));
+			assert_eq!(db.get(1, &key).unwrap(), Some(expected));
+		}
+	}
+
+	let reopened = Db::open(&options).unwrap();
+	for i in 0u32..128 {
+		let key = format!("key-{i:04}").into_bytes();
+		let expected = vec![(i % 251) as u8; 512];
+		assert_eq!(reopened.get(0, &key).unwrap(), Some(expected.clone()));
+		assert_eq!(reopened.get(1, &key).unwrap(), Some(expected));
+	}
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn cleanup_worker_idle_trim_rearms_and_exits_promptly_on_shutdown() {
+	let dir = tempdir().unwrap();
+	let mut options = Options::with_columns(dir.path(), 1);
+	options.with_background_thread = false;
+	let db = Db::open_or_create(&options).unwrap();
+
+	let inner = Arc::clone(&db.inner);
+	let (tx, rx) = mpsc::channel();
+	let worker = thread::spawn(move || {
+		let res = Db::cleanup_worker_with_idle_timeout(inner, Duration::from_millis(50));
+		let _ = tx.send(res);
+	});
+
+	// Let the initial idle trim fire, then wake the worker once to re-arm and let it trim again.
+	thread::sleep(Duration::from_millis(120));
+	db.commit([(0, b"after-first-trim".as_slice(), Some(b"ok".to_vec()))]).unwrap();
+	while db.inner.process_commits().unwrap() {}
+	while db.inner.process_reindex().unwrap() {}
+	let _ = db.inner.log.flush_one(0).unwrap();
+	while db.inner.enact_logs(false).unwrap() {}
+	db.inner.cleanup_worker_wait.signal();
+	thread::sleep(Duration::from_millis(120));
+
+	// Shutdown must wake and terminate the worker promptly without waiting on the idle timeout.
+	db.inner.shutdown();
+	let res = rx.recv_timeout(TIMEOUT).expect("cleanup worker must exit promptly on shutdown");
+	res.unwrap();
+	worker.join().unwrap();
+	assert_eq!(db.get(0, b"after-first-trim").unwrap(), Some(b"ok".to_vec()));
+}
