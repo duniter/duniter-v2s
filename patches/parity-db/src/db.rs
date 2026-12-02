@@ -759,7 +759,7 @@ impl DbInner {
 		let result = if num_cleanup > keep_logs {
 			if self.options.sync_data {
 				for c in self.columns.iter() {
-					c.flush()?;
+					c.flush(false)?;
 				}
 			}
 			self.log.clean_logs(num_cleanup - keep_logs)?
@@ -772,7 +772,7 @@ impl DbInner {
 
 	fn clean_all_logs(&self) -> Result<()> {
 		for c in self.columns.iter() {
-			c.flush()?;
+			c.flush(false)?;
 		}
 		let num_cleanup = self.log.num_dirty_logs();
 		self.log.clean_logs(num_cleanup)?;
@@ -1090,10 +1090,55 @@ impl Db {
 	}
 
 	fn cleanup_worker(db: Arc<DbInner>) -> Result<()> {
+		#[cfg(all(target_os = "linux", not(feature = "loom")))]
+		{
+			Self::cleanup_worker_with_idle_timeout(db, std::time::Duration::from_secs(10))
+		}
+		#[cfg(not(all(target_os = "linux", not(feature = "loom"))))]
+		{
+			let mut more_work = true;
+			while !db.shutdown.load(Ordering::SeqCst) || more_work {
+				if !more_work {
+					db.cleanup_worker_wait.wait();
+				}
+				more_work = db.clean_logs()?;
+			}
+			log::debug!(target: "parity-db", "Cleanup worker shutdown");
+			Ok(())
+		}
+	}
+
+	#[cfg(all(target_os = "linux", not(feature = "loom")))]
+	fn cleanup_worker_with_idle_timeout(
+		db: Arc<DbInner>,
+		idle_timeout: std::time::Duration,
+	) -> Result<()> {
 		let mut more_work = true;
+		// Arm once at startup and after each WAL cleanup burst. Once idle,
+		// return to an indefinite wait until the next cleanup notification.
+		let mut trim_pending = true;
 		while !db.shutdown.load(Ordering::SeqCst) || more_work {
 			if !more_work {
-				db.cleanup_worker_wait.wait();
+				if trim_pending {
+					let wait = &db.cleanup_worker_wait;
+					let mut signaled = wait.work.lock();
+					wait.cv.wait_while_for(&mut signaled, |ready| !*ready, idle_timeout);
+					if !*signaled {
+						drop(signaled);
+						for column in &db.columns {
+							if db.shutdown.load(Ordering::SeqCst) {
+								break
+							}
+							column.flush(true)?;
+						}
+						trim_pending = false;
+						continue
+					}
+					*signaled = false;
+				} else {
+					db.cleanup_worker_wait.wait();
+					trim_pending = true;
+				}
 			}
 			more_work = db.clean_logs()?;
 		}

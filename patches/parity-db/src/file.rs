@@ -64,11 +64,20 @@ pub fn madvise_random(map: &mut memmap2::MmapMut) {
 #[cfg(not(unix))]
 pub fn madvise_random(_map: &mut memmap2::MmapMut) {}
 
+#[cfg(target_os = "linux")]
+pub(crate) fn release_mapping(map: &memmap2::MmapMut, len: usize) {
+	// The mapping stays alive under the table lock. MADV_DONTNEED on a shared
+	// file mapping drops translations and preserves the file contents.
+	unsafe {
+		libc::madvise(map.as_ptr() as _, len, libc::MADV_DONTNEED);
+	}
+}
+
 #[cfg(not(windows))]
 fn mmap(file: &std::fs::File, len: usize) -> Result<memmap2::MmapMut> {
 	#[cfg(not(test))]
 	const RESERVE_ADDRESS_SPACE: usize = 1024 * 1024 * 1024; // 1 Gb
-														 // Use a different value for tests to work around docker limits on the test machine.
+														  // Use a different value for tests to work around docker limits on the test machine.
 	#[cfg(test)]
 	const RESERVE_ADDRESS_SPACE: usize = 64 * 1024 * 1024; // 64 Mb
 
@@ -205,9 +214,24 @@ impl TableFile {
 		Ok(())
 	}
 
-	pub fn flush(&self) -> Result<()> {
-		if let Some((map, _)) = self.map.read().as_ref() {
+	pub fn flush(&self, release_pages: bool) -> Result<()> {
+		if let Some((map, file)) = self.map.read().as_ref() {
 			try_io!(map.flush());
+			#[cfg(target_os = "linux")]
+			if release_pages {
+				use std::os::unix::io::AsRawFd;
+				if let Ok(metadata) = file.metadata() {
+					// Exclude the address space reserved for future growth.
+					let release_len = usize::try_from(metadata.len())
+						.map_or(map.len(), |file_len| map.len().min(file_len));
+					release_mapping(map, release_len);
+					unsafe {
+						libc::posix_fadvise(file.as_raw_fd(), 0, 0, libc::POSIX_FADV_DONTNEED);
+					}
+				}
+			}
+			#[cfg(not(target_os = "linux"))]
+			let _ = (file, release_pages);
 		}
 		Ok(())
 	}

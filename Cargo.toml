@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-exclude = ["patches/sdk-tracing/sc-tracing", "patches/sdk-tracing/sp-tracing", "patches/multihash", "patches/parity-db"]
+exclude = ["patches/sp-trie", "patches/sdk-tracing/sc-tracing", "patches/sdk-tracing/sp-tracing", "patches/multihash", "patches/parity-db"]
 
 members = [
     'client/distance',
@@ -282,6 +282,7 @@ panic = "unwind"
 # Permit the ANSI log-injection fix while retaining SDK 1.22.3.
 # See patches/sdk-tracing/README.md.
 [patch."https://github.com/duniter/duniter-polkadot-sdk"]
+sp-trie = { path = "patches/sp-trie" }
 sc-tracing = { path = "patches/sdk-tracing/sc-tracing" }
 sp-tracing = { path = "patches/sdk-tracing/sp-tracing" }
 

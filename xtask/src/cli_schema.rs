@@ -153,7 +153,7 @@ mod tests {
                 .iter()
                 .find(|o| o["flag"] == "trie-cache-size")
                 .unwrap()["default_values"],
-            json!(["536870912"])
+            json!(["134217728"])
         );
         assert_eq!(value, schema(duniter_cli::RunOptions::command()).unwrap());
     }

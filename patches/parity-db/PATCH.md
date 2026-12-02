@@ -1,10 +1,21 @@
-# Backport the ParityDB log-cleanup deadlock fix
+# Duniter patches to ParityDB 0.4.13
 
 This copy of `parity-db 0.4.13` applies upstream
 [PR #252](https://github.com/paritytech/parity-db/pull/252), released in 0.5.6.
 When log enactment exceeds the cleanup cap, the commit worker must wake the
 cleanup worker before waiting. The wait must also stop during shutdown.
 Without these changes, sustained writes can stop block import indefinitely.
+
+## Linux idle memory reclamation
+
+After startup or a log cleanup notification, the cleanup worker waits for ten
+seconds of inactivity before flushing tables and releasing resident mappings
+(skipping remaining columns if shutdown is requested). This idle flush runs
+regardless of `sync_data` so dirty value pages become clean before advising
+the kernel. Linux can then reclaim clean value-file cache pages while index
+pages stay available in the kernel page cache for subsequent reads. The worker
+sleeps until its next notification after each trim. WAL rotation and cleanup
+use the upstream batch sizes.
 
 ## SDK and storage compatibility
 
@@ -39,6 +50,7 @@ Its recorded upstream commit is
 Changes from that release:
 
 - Apply PR #252 to `src/db.rs`, without changing the upstream fix.
+- Reclaim idle mappings in the Linux cleanup worker.
 - Register `src/log_cleanup_tests.rs` for tests outside Loom.
 - Add four regression tests covering cleanup wakeup and shutdown with both
   `sync_data` settings. Without the fix, all four fail after a bounded timeout.
@@ -48,7 +60,7 @@ Changes from that release:
 
 Standalone lockfiles are ignored. Production uses the root `Cargo.lock`.
 Remove this copy and the root patch when the SDK accepts an upstream ParityDB
-release containing #252. Review the storage format and rollback requirements
+release containing #252 and the idle-reclamation behavior has been evaluated on that release. Review the storage format and rollback requirements
 before moving to the 0.5 series.
 
 ## Run the checks

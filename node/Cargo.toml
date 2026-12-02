@@ -124,6 +124,7 @@ futures = { workspace = true, features = ["compat"] }
 hex = { workspace = true }
 jsonrpsee = { workspace = true, features = ["server"] }
 log = { workspace = true }
+rayon = { workspace = true }
 memmap2 = { workspace = true }
 num-format = { workspace = true }
 serde = { workspace = true }
@@ -207,6 +208,10 @@ async-channel = "2.3.1"
 substrate-build-script-utils = { workspace = true, default-features = true }
 
 # Dependencies for specific targets
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+tikv-jemallocator = "0.6.1"
+tikv-jemalloc-sys = "0.6.1"
+
 [target.'cfg(any(target_arch="x86_64", target_arch="aarch64"))'.dependencies]
 sc-cli = { workspace = true, default-features = true }
 sc-service = { workspace = true, default-features = true }
