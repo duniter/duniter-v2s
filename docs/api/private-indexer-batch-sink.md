@@ -135,8 +135,8 @@ cursor is provided, Duniter treats the indexer as the source of truth and starts
 at `number + 1`. Providing the hash is strongly recommended because Duniter logs
 local continuity disagreements. If Duniter knows the canonical block hash at
 that number and it differs from the indexer hash, Duniter refuses to open the
-stream and logs a loud error every 5 seconds: this means the indexer is on a
-different finalized history from the chain Duniter knows.
+stream and keeps logging a loud error on each stream-start retry: this means
+the indexer is on a different finalized history from the chain Duniter knows.
 
 To guarantee a complete history, enable the sink when creating and synchronizing
 the Duniter database for the first time.
@@ -147,8 +147,10 @@ the sink enabled and `--sync full`.** Blocks imported before the sink was enable
 do not have the required import-time storage changes, even if their headers and
 bodies are still available locally.
 
-If `stream-start` fails, Duniter logs a loud error every 5 seconds and does not
-drop queued finalized batches.
+If `stream-start` fails, Duniter logs a loud error and retries with an
+exponential backoff: first after 250 ms, then doubling up to one retry every
+5 seconds. The delay goes back to 250 ms once a stream opens. Queued finalized
+batches are never dropped.
 
 ## Batch request
 
