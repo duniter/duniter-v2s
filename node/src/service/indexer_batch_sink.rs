@@ -44,7 +44,11 @@ use std::{
 };
 
 const FIXTURE_FORMAT_VERSION: u32 = 1;
-const STREAM_START_RETRY: Duration = Duration::from_secs(5);
+/// First stream-start retry delay. Kept short because Duniter and the indexer usually start
+/// together, and the indexer becomes reachable shortly after the first failed attempt.
+const INITIAL_STREAM_START_RETRY: Duration = Duration::from_millis(250);
+/// Upper bound of the exponential stream-start retry backoff.
+const MAX_STREAM_START_RETRY: Duration = Duration::from_secs(5);
 const INITIAL_BATCH_RETRY: Duration = Duration::from_secs(1);
 const MAX_BATCH_RETRY: Duration = Duration::from_secs(30);
 const CLEANUP_RETRY: Duration = Duration::from_secs(5);
@@ -2260,6 +2264,7 @@ async fn send_batches<RuntimeApi, Executor>(
     let mut queue = VecDeque::new();
     let mut stream_open = false;
     let mut retry_delay = INITIAL_BATCH_RETRY;
+    let mut stream_start_retry = INITIAL_STREAM_START_RETRY;
     let mut next_expected_number = 0;
     let mut live_delivery_ready = false;
     let mut historical_tail: Option<HistoricalTail> = None;
@@ -2274,9 +2279,10 @@ async fn send_batches<RuntimeApi, Executor>(
                 Ok(ack) => {
                     if let Err(err) = validate_stream_start_cursor(&client, ack.last_received) {
                         error!(
-                            "COMPATIBLE INDEXER FINALIZED BATCH SINK STREAM IS NOT OPEN: the indexer reported a last received finalized block that conflicts with Duniter's known canonical chain. Duniter refuses to continue to avoid mixing two finalized histories. Spooled finalized batches remain on disk and no batch data will be dropped. Retrying stream-start in 5 seconds. Error: {err}"
+                            "COMPATIBLE INDEXER FINALIZED BATCH SINK STREAM IS NOT OPEN: the indexer reported a last received finalized block that conflicts with Duniter's known canonical chain. Duniter refuses to continue to avoid mixing two finalized histories. Spooled finalized batches remain on disk and no batch data will be dropped. Retrying stream-start in {stream_start_retry:?}. Error: {err}"
                         );
-                        async_io::Timer::after(STREAM_START_RETRY).await;
+                        async_io::Timer::after(stream_start_retry).await;
+                        stream_start_retry = next_stream_start_retry(stream_start_retry);
                         continue;
                     }
 
@@ -2289,9 +2295,10 @@ async fn send_batches<RuntimeApi, Executor>(
                         )
                     {
                         error!(
-                            "COMPATIBLE INDEXER FINALIZED BATCH SINK STREAM IS NOT OPEN: the indexer needs the genesis batch, but Duniter cannot build or load it. Start from a database that still has genesis state, or restore the persisted indexer batch spool. Retrying stream-start in 5 seconds. Error: {err}"
+                            "COMPATIBLE INDEXER FINALIZED BATCH SINK STREAM IS NOT OPEN: the indexer needs the genesis batch, but Duniter cannot build or load it. Start from a database that still has genesis state, or restore the persisted indexer batch spool. Retrying stream-start in {stream_start_retry:?}. Error: {err}"
                         );
-                        async_io::Timer::after(STREAM_START_RETRY).await;
+                        async_io::Timer::after(stream_start_retry).await;
+                        stream_start_retry = next_stream_start_retry(stream_start_retry);
                         continue;
                     }
 
@@ -2309,6 +2316,7 @@ async fn send_batches<RuntimeApi, Executor>(
                     stream_open = true;
                     next_expected_number = ack.resume_from;
                     retry_delay = INITIAL_BATCH_RETRY;
+                    stream_start_retry = INITIAL_STREAM_START_RETRY;
                     info!(
                         "Compatible indexer finalized batch sink stream opened for chain_id={} genesis_hash={:?}; next finalized batch to submit is block_number={}",
                         sink.chain_id, sink.genesis_hash, next_expected_number,
@@ -2316,10 +2324,11 @@ async fn send_batches<RuntimeApi, Executor>(
                 }
                 Err(err) => {
                     error!(
-                        "COMPATIBLE INDEXER FINALIZED BATCH SINK STREAM IS NOT OPEN: cannot reach or initialize the indexer at {}; finalized batches remain spooled on disk and no batch data will be dropped. Retrying stream-start in 5 seconds. Error: {err}",
+                        "COMPATIBLE INDEXER FINALIZED BATCH SINK STREAM IS NOT OPEN: cannot reach or initialize the indexer at {}; finalized batches remain spooled on disk and no batch data will be dropped. Retrying stream-start in {stream_start_retry:?}. Error: {err}",
                         sink.stream_start_url,
                     );
-                    async_io::Timer::after(STREAM_START_RETRY).await;
+                    async_io::Timer::after(stream_start_retry).await;
+                    stream_start_retry = next_stream_start_retry(stream_start_retry);
                     continue;
                 }
             }
@@ -2701,6 +2710,11 @@ fn sync_target_reached(
         }
 }
 
+/// Doubles the stream-start retry delay, up to [`MAX_STREAM_START_RETRY`].
+fn next_stream_start_retry(current: Duration) -> Duration {
+    std::cmp::min(current.saturating_mul(2), MAX_STREAM_START_RETRY)
+}
+
 fn historical_catch_up_reached_live_boundary(
     next_expected_number: u32,
     finalized_number: u32,
@@ -3059,6 +3073,21 @@ fn h256_to_bytes(hash: H256) -> [u8; 32] {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stream_start_retry_backs_off_exponentially_up_to_max() {
+        let delays: Vec<_> = std::iter::successors(Some(INITIAL_STREAM_START_RETRY), |delay| {
+            Some(next_stream_start_retry(*delay))
+        })
+        .take(8)
+        .map(|delay| delay.as_millis())
+        .collect();
+        assert_eq!(delays, [250, 500, 1000, 2000, 4000, 5000, 5000, 5000]);
+        assert_eq!(
+            next_stream_start_retry(Duration::MAX),
+            MAX_STREAM_START_RETRY
+        );
+    }
 
     fn sample_batch() -> FinalizedBatch {
         FinalizedBatch {
