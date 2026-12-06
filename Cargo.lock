@@ -14,15 +14,6 @@ dependencies = [
 
 [[package]]
 name = "addr2line"
-version = "0.24.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfbe277e56a376000877090da837660b4427aad530e3028d44e0bffe4f89a1c1"
-dependencies = [
- "gimli 0.31.1",
-]
-
-[[package]]
-name = "addr2line"
 version = "0.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b"
@@ -812,7 +803,7 @@ version = "0.3.76"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bb531853791a215d7c62a30daf0dde835f381ab5de4589cfe7c649d2cbe92bd6"
 dependencies = [
- "addr2line 0.25.1",
+ "addr2line",
  "cfg-if",
  "libc",
  "miniz_oxide",
@@ -864,7 +855,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 [[package]]
 name = "binary-merkle-tree"
 version = "16.1.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "hash-db",
  "log",
@@ -1696,36 +1687,36 @@ dependencies = [
 
 [[package]]
 name = "cranelift-assembler-x64"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ae7b60ec3fd7162427d3b3801520a1908bef7c035b52983cd3ca11b8e7deb51"
+checksum = "8b08739c0f04a8abf8476889b15b3182a4b361613818fa5abe09cfc23df764cf"
 dependencies = [
  "cranelift-assembler-x64-meta",
 ]
 
 [[package]]
 name = "cranelift-assembler-x64-meta"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6511c200fed36452697b4b6b161eae57d917a2044e6333b1c1389ed63ccadeee"
+checksum = "22cd7823f040c1c2cc054a82cd904cdf7fa0d7f08bbac88ba7271d10960d9538"
 dependencies = [
  "cranelift-srcgen",
 ]
 
 [[package]]
 name = "cranelift-bforest"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f7086a645aa58bae979312f64e3029ac760ac1b577f5cd2417844842a2ca07f"
+checksum = "732ac7753ea4425afd7e6520637eed5fc59ab59dd7e61db1b07ec22e0e72d18b"
 dependencies = [
  "cranelift-entity",
 ]
 
 [[package]]
 name = "cranelift-bitset"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5225b4dec45f3f3dbf383f12560fac5ce8d780f399893607e21406e12e77f491"
+checksum = "d50efbbde7ddc7eae13b325f783d06308fb653ed2b91fb431ce266988d5e0d6f"
 dependencies = [
  "serde",
  "serde_derive",
@@ -1733,9 +1724,9 @@ dependencies = [
 
 [[package]]
 name = "cranelift-codegen"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "858fb3331e53492a95979378d6df5208dd1d0d315f19c052be8115f4efc888e0"
+checksum = "c35cea5163b5f70bc1c6fc74fe9caf9f5acb2a5d8f096c1e8073de532ad5697f"
 dependencies = [
  "bumpalo",
  "cranelift-assembler-x64",
@@ -1746,7 +1737,7 @@ dependencies = [
  "cranelift-control",
  "cranelift-entity",
  "cranelift-isle",
- "gimli 0.31.1",
+ "gimli 0.32.3",
  "hashbrown 0.15.5",
  "log",
  "pulley-interpreter",
@@ -1760,36 +1751,37 @@ dependencies = [
 
 [[package]]
 name = "cranelift-codegen-meta"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "456715b9d5f12398f156d5081096e7b5d039f01b9ecc49790a011c8e43e65b5f"
+checksum = "205b0f7d5ee6f4f2c6ad5d1c0b8d0a222ce31da73f1c6ce47f4b8e4fa015b76f"
 dependencies = [
  "cranelift-assembler-x64-meta",
  "cranelift-codegen-shared",
  "cranelift-srcgen",
+ "heck 0.5.0",
  "pulley-interpreter",
 ]
 
 [[package]]
 name = "cranelift-codegen-shared"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0306041099499833f167a0ddb707e1e54100f1a84eab5631bc3dad249708f482"
+checksum = "63ec81f00c3dcc5044537510e101904f541e0ac504f5443e3e3fe38451f6c38c"
 
 [[package]]
 name = "cranelift-control"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1672945e1f9afc2297f49c92623f5eabc64398e2cb0d824f8f72a2db2df5af23"
+checksum = "edd52868d57ba85974991dd0526ff08f74b9b67c86c5f1884e96b0c3e733e5c7"
 dependencies = [
  "arbitrary",
 ]
 
 [[package]]
 name = "cranelift-entity"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa3cd55eb5f3825b9ae5de1530887907360a6334caccdc124c52f6d75246c98a"
+checksum = "946d714d5a862a40dab3a71de2e498b5348172409c8b19df58ec4db68827c980"
 dependencies = [
  "cranelift-bitset",
  "serde",
@@ -1798,9 +1790,9 @@ dependencies = [
 
 [[package]]
 name = "cranelift-frontend"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "781f9905f8139b8de22987b66b522b416fe63eb76d823f0b3a8c02c8fd9500c7"
+checksum = "ae3c92f9bc431e149cc5b2260c3c85324c79d7100e27994215589f458e2ce255"
 dependencies = [
  "cranelift-codegen",
  "log",
@@ -1810,15 +1802,15 @@ dependencies = [
 
 [[package]]
 name = "cranelift-isle"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a05337a2b02c3df00b4dd9a263a027a07b3dff49f61f7da3b5d195c21eaa633d"
+checksum = "792a60262b064eceef7e8db2e28bbe1c159554a9036efd22b5e36a7f7cbb4ae4"
 
 [[package]]
 name = "cranelift-native"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2eee7a496dd66380082c9c5b6f2d5fa149cec0ec383feec5caf079ca2b3671c2"
+checksum = "b78adee6dac5adafca33dd1921e968906c8364dde897071b42b6eec8ddeb1296"
 dependencies = [
  "cranelift-codegen",
  "libc",
@@ -1827,9 +1819,9 @@ dependencies = [
 
 [[package]]
 name = "cranelift-srcgen"
-version = "0.122.0"
+version = "0.123.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b530783809a55cb68d070e0de60cfbb3db0dc94c8850dd5725411422bedcf6bb"
+checksum = "d82174c32fdb27e536426baa3d2cfd62fb0f7295ce07da3309988e80afcce1db"
 
 [[package]]
 name = "crc"
@@ -2051,7 +2043,7 @@ dependencies = [
 [[package]]
 name = "cumulus-client-parachain-inherent"
 version = "0.23.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "cumulus-primitives-core",
@@ -2062,7 +2054,7 @@ dependencies = [
  "sc-client-api",
  "sc-consensus-babe",
  "sc-network-types",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-inherents",
  "sp-runtime",
  "sp-state-machine",
@@ -2073,7 +2065,7 @@ dependencies = [
 [[package]]
 name = "cumulus-pallet-parachain-system"
 version = "0.26.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "bytes",
@@ -2099,7 +2091,7 @@ dependencies = [
  "sp-api",
  "sp-consensus-babe",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-externalities",
  "sp-inherents",
  "sp-io",
@@ -2116,7 +2108,7 @@ dependencies = [
 [[package]]
 name = "cumulus-pallet-parachain-system-proc-macro"
 version = "0.8.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "proc-macro-crate 3.5.0",
  "proc-macro2",
@@ -2127,7 +2119,7 @@ dependencies = [
 [[package]]
 name = "cumulus-primitives-core"
 version = "0.24.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "polkadot-core-primitives",
@@ -2144,7 +2136,7 @@ dependencies = [
 [[package]]
 name = "cumulus-primitives-parachain-inherent"
 version = "0.24.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "cumulus-primitives-core",
@@ -2158,7 +2150,7 @@ dependencies = [
 [[package]]
 name = "cumulus-primitives-proof-size-hostfunction"
 version = "0.17.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "sp-externalities",
  "sp-runtime-interface",
@@ -2168,7 +2160,7 @@ dependencies = [
 [[package]]
 name = "cumulus-relay-chain-interface"
 version = "0.29.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "cumulus-primitives-core",
@@ -2189,7 +2181,7 @@ dependencies = [
 [[package]]
 name = "cumulus-test-relay-sproof-builder"
 version = "0.25.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "cumulus-primitives-core",
  "parity-scale-codec",
@@ -3393,7 +3385,7 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 [[package]]
 name = "fork-tree"
 version = "13.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
 ]
@@ -3429,7 +3421,7 @@ dependencies = [
 [[package]]
 name = "frame-benchmarking"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-support",
  "frame-support-procedural",
@@ -3453,7 +3445,7 @@ dependencies = [
 [[package]]
 name = "frame-benchmarking-cli"
 version = "54.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "Inflector",
  "array-bytes 6.2.3",
@@ -3549,7 +3541,7 @@ dependencies = [
 [[package]]
 name = "frame-election-provider-solution-type"
 version = "16.1.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "proc-macro-crate 3.5.0",
  "proc-macro2",
@@ -3560,7 +3552,7 @@ dependencies = [
 [[package]]
 name = "frame-election-provider-support"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-election-provider-solution-type",
  "frame-support",
@@ -3577,7 +3569,7 @@ dependencies = [
 [[package]]
 name = "frame-executive"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "aquamarine",
  "frame-support",
@@ -3618,7 +3610,7 @@ dependencies = [
 [[package]]
 name = "frame-metadata-hash-extension"
 version = "0.14.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "const-hex",
@@ -3634,7 +3626,7 @@ dependencies = [
 [[package]]
 name = "frame-storage-access-test-runtime"
 version = "0.7.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "cumulus-pallet-parachain-system",
  "parity-scale-codec",
@@ -3648,7 +3640,7 @@ dependencies = [
 [[package]]
 name = "frame-support"
 version = "46.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "aquamarine",
  "array-bytes 6.2.3",
@@ -3689,7 +3681,7 @@ dependencies = [
 [[package]]
 name = "frame-support-procedural"
 version = "37.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "Inflector",
  "cfg-expr",
@@ -3702,14 +3694,14 @@ dependencies = [
  "proc-macro-warning",
  "proc-macro2",
  "quote",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "syn 2.0.117",
 ]
 
 [[package]]
 name = "frame-support-procedural-tools"
 version = "13.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-support-procedural-tools-derive",
  "proc-macro-crate 3.5.0",
@@ -3721,7 +3713,7 @@ dependencies = [
 [[package]]
 name = "frame-support-procedural-tools-derive"
 version = "12.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3731,7 +3723,7 @@ dependencies = [
 [[package]]
 name = "frame-system"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "cfg-if",
  "docify",
@@ -3750,7 +3742,7 @@ dependencies = [
 [[package]]
 name = "frame-system-benchmarking"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -3764,7 +3756,7 @@ dependencies = [
 [[package]]
 name = "frame-system-rpc-runtime-api"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "parity-scale-codec",
@@ -3774,7 +3766,7 @@ dependencies = [
 [[package]]
 name = "frame-try-runtime"
 version = "0.52.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-support",
  "parity-scale-codec",
@@ -4156,7 +4148,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "07e28edb80900c19c28f1072f2e8aeca7fa06b23cd4169cefe1af5aa3260783f"
 dependencies = [
  "fallible-iterator",
- "indexmap",
  "stable_deref_trait",
 ]
 
@@ -4165,6 +4156,11 @@ name = "gimli"
 version = "0.32.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e629b9b98ef3dd8afe6ca2bd0f89306cec16d43d907889945bc5d6687f2f13c7"
+dependencies = [
+ "fallible-iterator",
+ "indexmap",
+ "stable_deref_trait",
+]
 
 [[package]]
 name = "git-version"
@@ -6834,7 +6830,7 @@ dependencies = [
 [[package]]
 name = "node-primitives"
 version = "2.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "sp-core",
  "sp-runtime",
@@ -7017,9 +7013,6 @@ version = "0.36.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "62948e14d923ea95ea2c7c86c71013138b66525b86bdc08d2dcc262bdb497b87"
 dependencies = [
- "crc32fast",
- "hashbrown 0.15.5",
- "indexmap",
  "memchr",
 ]
 
@@ -7029,6 +7022,9 @@ version = "0.37.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ff76201f031d8863c38aa7f905eca4f53abbfa15f609db4277d44cd8938f33fe"
 dependencies = [
+ "crc32fast",
+ "hashbrown 0.15.5",
+ "indexmap",
  "memchr",
 ]
 
@@ -7126,7 +7122,7 @@ dependencies = [
 [[package]]
 name = "pallet-asset-conversion"
 version = "28.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7144,7 +7140,7 @@ dependencies = [
 [[package]]
 name = "pallet-atomic-swap"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "polkadot-sdk-frame",
@@ -7154,7 +7150,7 @@ dependencies = [
 [[package]]
 name = "pallet-authority-discovery"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -7190,7 +7186,7 @@ dependencies = [
 [[package]]
 name = "pallet-authorship"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -7203,7 +7199,7 @@ dependencies = [
 [[package]]
 name = "pallet-babe"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7226,7 +7222,7 @@ dependencies = [
 [[package]]
 name = "pallet-balances"
 version = "47.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -7242,7 +7238,7 @@ dependencies = [
 [[package]]
 name = "pallet-broker"
 version = "0.25.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bitvec",
  "frame-benchmarking",
@@ -7277,7 +7273,7 @@ dependencies = [
 [[package]]
 name = "pallet-collective"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -7360,7 +7356,7 @@ dependencies = [
 [[package]]
 name = "pallet-grandpa"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7403,7 +7399,7 @@ dependencies = [
 [[package]]
 name = "pallet-im-online"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7439,7 +7435,7 @@ dependencies = [
 [[package]]
 name = "pallet-message-queue"
 version = "49.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "environmental",
  "frame-benchmarking",
@@ -7458,7 +7454,7 @@ dependencies = [
 [[package]]
 name = "pallet-mmr"
 version = "46.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -7470,7 +7466,7 @@ dependencies = [
 [[package]]
 name = "pallet-multisig"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -7513,7 +7509,7 @@ dependencies = [
 [[package]]
 name = "pallet-preimage"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7544,7 +7540,7 @@ dependencies = [
 [[package]]
 name = "pallet-proxy"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "polkadot-sdk-frame",
@@ -7571,7 +7567,7 @@ dependencies = [
 [[package]]
 name = "pallet-scheduler"
 version = "47.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -7588,7 +7584,7 @@ dependencies = [
 [[package]]
 name = "pallet-session"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -7622,7 +7618,7 @@ dependencies = [
 [[package]]
 name = "pallet-session-benchmarking"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7657,7 +7653,7 @@ dependencies = [
 [[package]]
 name = "pallet-staking"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -7679,7 +7675,7 @@ dependencies = [
 [[package]]
 name = "pallet-sudo"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -7694,7 +7690,7 @@ dependencies = [
 [[package]]
 name = "pallet-timestamp"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -7712,7 +7708,7 @@ dependencies = [
 [[package]]
 name = "pallet-transaction-payment"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -7728,7 +7724,7 @@ dependencies = [
 [[package]]
 name = "pallet-transaction-payment-rpc"
 version = "49.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "jsonrpsee",
  "pallet-transaction-payment-rpc-runtime-api",
@@ -7744,7 +7740,7 @@ dependencies = [
 [[package]]
 name = "pallet-transaction-payment-rpc-runtime-api"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "pallet-transaction-payment",
  "parity-scale-codec",
@@ -7756,7 +7752,7 @@ dependencies = [
 [[package]]
 name = "pallet-treasury"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -7810,7 +7806,7 @@ dependencies = [
 [[package]]
 name = "pallet-utility"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8184,7 +8180,7 @@ dependencies = [
 [[package]]
 name = "polkadot-core-primitives"
 version = "22.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -8195,7 +8191,7 @@ dependencies = [
 [[package]]
 name = "polkadot-node-metrics"
 version = "29.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bs58",
  "futures 0.3.32",
@@ -8212,7 +8208,7 @@ dependencies = [
 [[package]]
 name = "polkadot-node-network-protocol"
 version = "29.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-channel 1.9.0",
  "async-trait",
@@ -8237,7 +8233,7 @@ dependencies = [
 [[package]]
 name = "polkadot-node-primitives"
 version = "24.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bitvec",
  "bounded-vec",
@@ -8261,7 +8257,7 @@ dependencies = [
 [[package]]
 name = "polkadot-node-subsystem-types"
 version = "29.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "derive_more 0.99.20",
@@ -8289,7 +8285,7 @@ dependencies = [
 [[package]]
 name = "polkadot-overseer"
 version = "29.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -8309,7 +8305,7 @@ dependencies = [
 [[package]]
 name = "polkadot-parachain-primitives"
 version = "21.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "bounded-collections",
@@ -8326,7 +8322,7 @@ dependencies = [
 [[package]]
 name = "polkadot-primitives"
 version = "23.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bitvec",
  "bounded-collections",
@@ -8355,7 +8351,7 @@ dependencies = [
 [[package]]
 name = "polkadot-runtime-metrics"
 version = "26.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bs58",
  "frame-benchmarking",
@@ -8367,7 +8363,7 @@ dependencies = [
 [[package]]
 name = "polkadot-runtime-parachains"
 version = "25.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bitflags 1.3.2",
  "bitvec",
@@ -8416,7 +8412,7 @@ dependencies = [
 [[package]]
 name = "polkadot-sdk-frame"
 version = "0.15.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -8451,7 +8447,7 @@ dependencies = [
 [[package]]
 name = "polkadot-statement-table"
 version = "24.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "polkadot-primitives",
@@ -8964,9 +8960,9 @@ dependencies = [
 
 [[package]]
 name = "pulley-interpreter"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b89c4319786b16c1a6a38ee04788d32c669b61ba4b69da2162c868c18be99c1b"
+checksum = "92e526de26e21ab4f448d512644f62a9e1004dd6126a602147053791a60984f8"
 dependencies = [
  "cranelift-bitset",
  "log",
@@ -8976,9 +8972,9 @@ dependencies = [
 
 [[package]]
 name = "pulley-macros"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "938543690519c20c3a480d20a8efcc8e69abeb44093ab1df4e7c1f81f26c677a"
+checksum = "d773925f575f76e2c5e1e461a1d52f46322cb270eb984c54f0b041c66608c9ea"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -9697,7 +9693,7 @@ dependencies = [
 [[package]]
 name = "sc-allocator"
 version = "36.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "sp-core",
@@ -9708,7 +9704,7 @@ dependencies = [
 [[package]]
 name = "sc-authority-discovery"
 version = "0.56.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -9740,7 +9736,7 @@ dependencies = [
 [[package]]
 name = "sc-basic-authorship"
 version = "0.54.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "futures 0.3.32",
  "log",
@@ -9763,7 +9759,7 @@ dependencies = [
 [[package]]
 name = "sc-block-builder"
 version = "0.49.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "sp-api",
@@ -9778,7 +9774,7 @@ dependencies = [
 [[package]]
 name = "sc-chain-spec"
 version = "49.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "docify",
@@ -9793,7 +9789,7 @@ dependencies = [
  "serde_json",
  "sp-blockchain",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-genesis-builder",
  "sp-io",
  "sp-runtime",
@@ -9804,7 +9800,7 @@ dependencies = [
 [[package]]
 name = "sc-chain-spec-derive"
 version = "12.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "proc-macro-crate 3.5.0",
  "proc-macro2",
@@ -9815,7 +9811,7 @@ dependencies = [
 [[package]]
 name = "sc-cli"
 version = "0.58.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "bip39",
@@ -9857,7 +9853,7 @@ dependencies = [
 [[package]]
 name = "sc-client-api"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "fnv",
  "futures 0.3.32",
@@ -9883,7 +9879,7 @@ dependencies = [
 [[package]]
 name = "sc-client-db"
 version = "0.52.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "hash-db",
  "kvdb",
@@ -9910,7 +9906,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -9933,7 +9929,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-aura"
 version = "0.56.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "fork-tree",
@@ -9964,7 +9960,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-babe"
 version = "0.56.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "fork-tree",
@@ -9989,7 +9985,7 @@ dependencies = [
  "sp-consensus-babe",
  "sp-consensus-slots",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-inherents",
  "sp-keystore",
  "sp-runtime",
@@ -10001,7 +9997,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-babe-rpc"
 version = "0.56.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "futures 0.3.32",
  "jsonrpsee",
@@ -10023,7 +10019,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-epochs"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "fork-tree",
  "parity-scale-codec",
@@ -10036,7 +10032,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-grandpa"
 version = "0.41.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "ahash 0.8.12",
  "array-bytes 6.2.3",
@@ -10071,7 +10067,7 @@ dependencies = [
  "sp-consensus",
  "sp-consensus-grandpa",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-keystore",
  "sp-runtime",
  "substrate-prometheus-endpoint",
@@ -10081,7 +10077,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-grandpa-rpc"
 version = "0.41.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "finality-grandpa",
  "futures 0.3.32",
@@ -10101,7 +10097,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-manual-seal"
 version = "0.57.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -10137,7 +10133,7 @@ dependencies = [
 [[package]]
 name = "sc-consensus-slots"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -10161,7 +10157,7 @@ dependencies = [
 [[package]]
 name = "sc-executor"
 version = "0.48.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "parking_lot 0.12.5",
@@ -10184,7 +10180,7 @@ dependencies = [
 [[package]]
 name = "sc-executor-common"
 version = "0.44.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "polkavm",
  "sc-allocator",
@@ -10197,7 +10193,7 @@ dependencies = [
 [[package]]
 name = "sc-executor-polkavm"
 version = "0.41.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "polkavm",
@@ -10209,7 +10205,7 @@ dependencies = [
 [[package]]
 name = "sc-executor-wasmtime"
 version = "0.44.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "anyhow",
  "log",
@@ -10225,7 +10221,7 @@ dependencies = [
 [[package]]
 name = "sc-informant"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "console",
  "futures 0.3.32",
@@ -10241,7 +10237,7 @@ dependencies = [
 [[package]]
 name = "sc-keystore"
 version = "40.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "parking_lot 0.12.5",
@@ -10255,7 +10251,7 @@ dependencies = [
 [[package]]
 name = "sc-mixnet"
 version = "0.26.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "arrayvec 0.7.6",
@@ -10283,7 +10279,7 @@ dependencies = [
 [[package]]
 name = "sc-network"
 version = "0.56.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "async-channel 1.9.0",
@@ -10332,7 +10328,7 @@ dependencies = [
 [[package]]
 name = "sc-network-common"
 version = "0.53.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bitflags 1.3.2",
  "parity-scale-codec",
@@ -10342,7 +10338,7 @@ dependencies = [
 [[package]]
 name = "sc-network-gossip"
 version = "0.56.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "ahash 0.8.12",
  "futures 0.3.32",
@@ -10361,7 +10357,7 @@ dependencies = [
 [[package]]
 name = "sc-network-light"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "async-channel 1.9.0",
@@ -10382,7 +10378,7 @@ dependencies = [
 [[package]]
 name = "sc-network-statement"
 version = "0.38.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "async-channel 1.9.0",
@@ -10405,7 +10401,7 @@ dependencies = [
 [[package]]
 name = "sc-network-sync"
 version = "0.55.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "async-channel 1.9.0",
@@ -10439,7 +10435,7 @@ dependencies = [
 [[package]]
 name = "sc-network-test"
 version = "0.8.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-channel 1.9.0",
  "async-trait",
@@ -10472,7 +10468,7 @@ dependencies = [
 [[package]]
 name = "sc-network-transactions"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "futures 0.3.32",
@@ -10491,7 +10487,7 @@ dependencies = [
 [[package]]
 name = "sc-network-types"
 version = "0.20.2"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bs58",
  "bytes",
@@ -10512,7 +10508,7 @@ dependencies = [
 [[package]]
 name = "sc-offchain"
 version = "51.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bytes",
  "fnv",
@@ -10546,7 +10542,7 @@ dependencies = [
 [[package]]
 name = "sc-proposer-metrics"
 version = "0.20.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "substrate-prometheus-endpoint",
@@ -10555,7 +10551,7 @@ dependencies = [
 [[package]]
 name = "sc-rpc"
 version = "51.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-channel 1.9.0",
  "futures 0.3.32",
@@ -10589,7 +10585,7 @@ dependencies = [
 [[package]]
 name = "sc-rpc-api"
 version = "0.55.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "jsonrpsee",
  "parity-scale-codec",
@@ -10610,7 +10606,7 @@ dependencies = [
 [[package]]
 name = "sc-rpc-server"
 version = "28.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "dyn-clone",
  "forwarded-header-value",
@@ -10634,7 +10630,7 @@ dependencies = [
 [[package]]
 name = "sc-rpc-spec-v2"
 version = "0.56.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "futures 0.3.32",
@@ -10667,13 +10663,13 @@ dependencies = [
 [[package]]
 name = "sc-runtime-utilities"
 version = "0.8.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "sc-executor",
  "sc-executor-common",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-state-machine",
  "sp-wasm-interface",
  "thiserror 1.0.69",
@@ -10682,7 +10678,7 @@ dependencies = [
 [[package]]
 name = "sc-service"
 version = "0.57.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "directories",
@@ -10746,7 +10742,7 @@ dependencies = [
 [[package]]
 name = "sc-state-db"
 version = "0.42.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -10757,7 +10753,7 @@ dependencies = [
 [[package]]
 name = "sc-statement-store"
 version = "27.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-channel 1.9.0",
  "futures 0.3.32",
@@ -10782,7 +10778,7 @@ dependencies = [
 [[package]]
 name = "sc-sysinfo"
 version = "47.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "derive_more 0.99.20",
  "futures 0.3.32",
@@ -10795,14 +10791,14 @@ dependencies = [
  "serde",
  "serde_json",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-io",
 ]
 
 [[package]]
 name = "sc-telemetry"
 version = "30.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "chrono",
  "futures 0.3.32",
@@ -10848,7 +10844,7 @@ dependencies = [
 [[package]]
 name = "sc-tracing-proc-macro"
 version = "11.1.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "proc-macro-crate 3.5.0",
  "proc-macro2",
@@ -10859,7 +10855,7 @@ dependencies = [
 [[package]]
 name = "sc-transaction-pool"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -10876,7 +10872,7 @@ dependencies = [
  "sp-api",
  "sp-blockchain",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-runtime",
  "sp-tracing",
  "sp-transaction-pool",
@@ -10891,7 +10887,7 @@ dependencies = [
 [[package]]
 name = "sc-transaction-pool-api"
 version = "44.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -10909,7 +10905,7 @@ dependencies = [
 [[package]]
 name = "sc-utils"
 version = "20.1.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-channel 1.9.0",
  "futures 0.3.32",
@@ -11799,7 +11795,7 @@ dependencies = [
 [[package]]
 name = "sp-api"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "hash-db",
@@ -11821,7 +11817,7 @@ dependencies = [
 [[package]]
 name = "sp-api-proc-macro"
 version = "27.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "Inflector",
  "blake2 0.10.6",
@@ -11835,7 +11831,7 @@ dependencies = [
 [[package]]
 name = "sp-application-crypto"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -11847,7 +11843,7 @@ dependencies = [
 [[package]]
 name = "sp-arithmetic"
 version = "28.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "integer-sqrt",
@@ -11861,7 +11857,7 @@ dependencies = [
 [[package]]
 name = "sp-authority-discovery"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -11873,7 +11869,7 @@ dependencies = [
 [[package]]
 name = "sp-block-builder"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "sp-api",
  "sp-inherents",
@@ -11883,7 +11879,7 @@ dependencies = [
 [[package]]
 name = "sp-blockchain"
 version = "44.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "futures 0.3.32",
  "parity-scale-codec",
@@ -11902,7 +11898,7 @@ dependencies = [
 [[package]]
 name = "sp-consensus"
 version = "0.47.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "futures 0.3.32",
@@ -11919,7 +11915,7 @@ dependencies = [
 [[package]]
 name = "sp-consensus-aura"
 version = "0.47.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -11935,7 +11931,7 @@ dependencies = [
 [[package]]
 name = "sp-consensus-babe"
 version = "0.47.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -11953,7 +11949,7 @@ dependencies = [
 [[package]]
 name = "sp-consensus-grandpa"
 version = "28.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "finality-grandpa",
  "log",
@@ -11970,7 +11966,7 @@ dependencies = [
 [[package]]
 name = "sp-consensus-slots"
 version = "0.47.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -11981,7 +11977,7 @@ dependencies = [
 [[package]]
 name = "sp-core"
 version = "40.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "ark-vrf",
  "array-bytes 6.2.3",
@@ -12012,7 +12008,7 @@ dependencies = [
  "secrecy 0.8.0",
  "serde",
  "sha2 0.10.9",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-debug-derive",
  "sp-externalities",
  "sp-std",
@@ -12042,7 +12038,7 @@ dependencies = [
 [[package]]
 name = "sp-crypto-hashing"
 version = "0.1.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "blake2b_simd",
  "byteorder",
@@ -12055,17 +12051,17 @@ dependencies = [
 [[package]]
 name = "sp-crypto-hashing-proc-macro"
 version = "0.1.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "quote",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "syn 2.0.117",
 ]
 
 [[package]]
 name = "sp-database"
 version = "10.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "kvdb",
  "parking_lot 0.12.5",
@@ -12074,7 +12070,7 @@ dependencies = [
 [[package]]
 name = "sp-debug-derive"
 version = "15.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "proc-macro-warning",
  "proc-macro2",
@@ -12099,7 +12095,7 @@ dependencies = [
 [[package]]
 name = "sp-externalities"
 version = "0.32.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "environmental",
  "parity-scale-codec",
@@ -12109,7 +12105,7 @@ dependencies = [
 [[package]]
 name = "sp-genesis-builder"
 version = "0.22.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -12121,7 +12117,7 @@ dependencies = [
 [[package]]
 name = "sp-inherents"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "impl-trait-for-tuples",
@@ -12134,7 +12130,7 @@ dependencies = [
 [[package]]
 name = "sp-io"
 version = "45.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bytes",
  "docify",
@@ -12146,7 +12142,7 @@ dependencies = [
  "rustversion",
  "secp256k1 0.28.2",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-externalities",
  "sp-keystore",
  "sp-runtime-interface",
@@ -12160,7 +12156,7 @@ dependencies = [
 [[package]]
 name = "sp-keyring"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "sp-core",
  "sp-runtime",
@@ -12170,7 +12166,7 @@ dependencies = [
 [[package]]
 name = "sp-keystore"
 version = "0.46.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "parking_lot 0.12.5",
@@ -12181,7 +12177,7 @@ dependencies = [
 [[package]]
 name = "sp-maybe-compressed-blob"
 version = "11.1.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "thiserror 1.0.69",
  "zstd 0.12.4",
@@ -12201,7 +12197,7 @@ dependencies = [
 [[package]]
 name = "sp-metadata-ir"
 version = "0.12.3"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "frame-metadata 23.0.1",
  "parity-scale-codec",
@@ -12211,7 +12207,7 @@ dependencies = [
 [[package]]
 name = "sp-mixnet"
 version = "0.19.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -12222,7 +12218,7 @@ dependencies = [
 [[package]]
 name = "sp-mmr-primitives"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -12239,7 +12235,7 @@ dependencies = [
 [[package]]
 name = "sp-npos-elections"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -12252,7 +12248,7 @@ dependencies = [
 [[package]]
 name = "sp-offchain"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "sp-api",
  "sp-core",
@@ -12262,7 +12258,7 @@ dependencies = [
 [[package]]
 name = "sp-panic-handler"
 version = "13.0.2"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "backtrace",
  "regex",
@@ -12271,7 +12267,7 @@ dependencies = [
 [[package]]
 name = "sp-rpc"
 version = "38.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "rustc-hash 1.1.0",
  "serde",
@@ -12281,7 +12277,7 @@ dependencies = [
 [[package]]
 name = "sp-runtime"
 version = "46.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "binary-merkle-tree",
  "bytes",
@@ -12312,7 +12308,7 @@ dependencies = [
 [[package]]
 name = "sp-runtime-interface"
 version = "34.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bytes",
  "impl-trait-for-tuples",
@@ -12330,7 +12326,7 @@ dependencies = [
 [[package]]
 name = "sp-runtime-interface-proc-macro"
 version = "21.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "Inflector",
  "expander",
@@ -12343,7 +12339,7 @@ dependencies = [
 [[package]]
 name = "sp-session"
 version = "43.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -12357,7 +12353,7 @@ dependencies = [
 [[package]]
 name = "sp-staking"
 version = "43.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "impl-trait-for-tuples",
  "parity-scale-codec",
@@ -12370,7 +12366,7 @@ dependencies = [
 [[package]]
 name = "sp-state-machine"
 version = "0.50.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "hash-db",
  "log",
@@ -12390,7 +12386,7 @@ dependencies = [
 [[package]]
 name = "sp-statement-store"
 version = "25.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "aes-gcm",
  "curve25519-dalek",
@@ -12405,7 +12401,7 @@ dependencies = [
  "sp-api",
  "sp-application-crypto",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-externalities",
  "sp-runtime",
  "sp-runtime-interface",
@@ -12416,12 +12412,12 @@ dependencies = [
 [[package]]
 name = "sp-std"
 version = "14.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 
 [[package]]
 name = "sp-storage"
 version = "23.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "impl-serde",
  "parity-scale-codec",
@@ -12433,7 +12429,7 @@ dependencies = [
 [[package]]
 name = "sp-timestamp"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -12456,7 +12452,7 @@ dependencies = [
 [[package]]
 name = "sp-transaction-pool"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "sp-api",
  "sp-runtime",
@@ -12465,7 +12461,7 @@ dependencies = [
 [[package]]
 name = "sp-transaction-storage-proof"
 version = "41.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -12504,7 +12500,7 @@ dependencies = [
 [[package]]
 name = "sp-version"
 version = "44.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "impl-serde",
  "parity-scale-codec",
@@ -12522,7 +12518,7 @@ dependencies = [
 [[package]]
 name = "sp-version-proc-macro"
 version = "15.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "parity-scale-codec",
  "proc-macro-warning",
@@ -12534,7 +12530,7 @@ dependencies = [
 [[package]]
 name = "sp-wasm-interface"
 version = "24.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "anyhow",
  "impl-trait-for-tuples",
@@ -12546,7 +12542,7 @@ dependencies = [
 [[package]]
 name = "sp-weights"
 version = "34.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "bounded-collections",
  "parity-scale-codec",
@@ -12612,7 +12608,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 [[package]]
 name = "staging-xcm"
 version = "22.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "bounded-collections",
@@ -12633,7 +12629,7 @@ dependencies = [
 [[package]]
 name = "staging-xcm-builder"
 version = "26.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "environmental",
  "frame-support",
@@ -12657,7 +12653,7 @@ dependencies = [
 [[package]]
 name = "staging-xcm-executor"
 version = "25.1.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "environmental",
  "frame-benchmarking",
@@ -12758,7 +12754,7 @@ dependencies = [
 [[package]]
 name = "substrate-bip39"
 version = "0.6.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "hmac 0.12.1",
  "pbkdf2",
@@ -12770,12 +12766,12 @@ dependencies = [
 [[package]]
 name = "substrate-build-script-utils"
 version = "11.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 
 [[package]]
 name = "substrate-frame-rpc-system"
 version = "50.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "docify",
  "frame-system-rpc-runtime-api",
@@ -12795,7 +12791,7 @@ dependencies = [
 [[package]]
 name = "substrate-prometheus-endpoint"
 version = "0.17.7"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "http-body-util",
  "hyper 1.9.0",
@@ -12809,7 +12805,7 @@ dependencies = [
 [[package]]
 name = "substrate-test-client"
 version = "2.0.1"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "async-trait",
@@ -12834,7 +12830,7 @@ dependencies = [
 [[package]]
 name = "substrate-test-runtime"
 version = "2.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "frame-executive",
@@ -12858,7 +12854,7 @@ dependencies = [
  "sp-consensus-babe",
  "sp-consensus-grandpa",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36)",
  "sp-debug-derive",
  "sp-externalities",
  "sp-genesis-builder",
@@ -12881,7 +12877,7 @@ dependencies = [
 [[package]]
 name = "substrate-test-runtime-client"
 version = "2.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "futures 0.3.32",
  "sc-block-builder",
@@ -12899,7 +12895,7 @@ dependencies = [
 [[package]]
 name = "substrate-wasm-builder"
 version = "32.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "array-bytes 6.2.3",
  "build-helper",
@@ -13979,7 +13975,7 @@ dependencies = [
 [[package]]
 name = "tracing-gum"
 version = "24.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "coarsetime",
  "polkadot-primitives",
@@ -13990,7 +13986,7 @@ dependencies = [
 [[package]]
 name = "tracing-gum-proc-macro"
 version = "5.0.0"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "expander",
  "proc-macro-crate 3.5.0",
@@ -14508,12 +14504,12 @@ dependencies = [
 
 [[package]]
 name = "wasm-encoder"
-version = "0.235.0"
+version = "0.236.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3bc393c395cb621367ff02d854179882b9a351b4e0c93d1397e6090b53a5c2a"
+checksum = "724fccfd4f3c24b7e589d333fc0429c68042897a7e8a5f8694f31792471841e7"
 dependencies = [
  "leb128fmt",
- "wasmparser 0.235.0",
+ "wasmparser 0.236.1",
 ]
 
 [[package]]
@@ -14654,9 +14650,9 @@ dependencies = [
 
 [[package]]
 name = "wasmparser"
-version = "0.235.0"
+version = "0.236.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "161296c618fa2d63f6ed5fffd1112937e803cb9ec71b32b01a76321555660917"
+checksum = "a9b1e81f3eb254cf7404a82cee6926a4a3ccc5aad80cc3d43608a070c67aa1d7"
 dependencies = [
  "bitflags 2.11.0",
  "hashbrown 0.15.5",
@@ -14679,29 +14675,29 @@ dependencies = [
 
 [[package]]
 name = "wasmprinter"
-version = "0.235.0"
+version = "0.236.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75aa8e9076de6b9544e6dab4badada518cca0bf4966d35b131bbd057aed8fa0a"
+checksum = "2df225df06a6df15b46e3f73ca066ff92c2e023670969f7d50ce7d5e695abbb1"
 dependencies = [
  "anyhow",
  "termcolor",
- "wasmparser 0.235.0",
+ "wasmparser 0.236.1",
 ]
 
 [[package]]
 name = "wasmtime"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6fe976922a16af3b0d67172c473d1fd4f1aa5d0af9c8ba6538c741f3af686f4"
+checksum = "ec8638a9e88139cd99368c2d92a594192c21a2d61dfd9458bc1d0fa2783c7e34"
 dependencies = [
- "addr2line 0.24.2",
+ "addr2line",
  "anyhow",
  "bitflags 2.11.0",
  "bumpalo",
  "cc",
  "cfg-if",
  "fxprof-processed-profile",
- "gimli 0.31.1",
+ "gimli 0.32.3",
  "hashbrown 0.15.5",
  "indexmap",
  "ittapi",
@@ -14709,7 +14705,7 @@ dependencies = [
  "log",
  "mach2",
  "memfd",
- "object 0.36.7",
+ "object 0.37.3",
  "once_cell",
  "postcard",
  "pulley-interpreter",
@@ -14720,7 +14716,7 @@ dependencies = [
  "serde_json",
  "smallvec",
  "target-lexicon",
- "wasmparser 0.235.0",
+ "wasmparser 0.236.1",
  "wasmtime-environ",
  "wasmtime-internal-asm-macros",
  "wasmtime-internal-cache",
@@ -14733,48 +14729,48 @@ dependencies = [
  "wasmtime-internal-unwinder",
  "wasmtime-internal-versioned-export-macros",
  "wasmtime-internal-winch",
- "windows-sys 0.59.0",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
 name = "wasmtime-environ"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44b6264a78d806924abbc76bbc75eac24976bc83bdfb938e5074ae551242436f"
+checksum = "a29dd7788ea2fc2f6bc0372fa6666fc7a6e37188a8923d1b3a8d4cf70850a7b4"
 dependencies = [
  "anyhow",
  "cpp_demangle",
  "cranelift-bitset",
  "cranelift-entity",
- "gimli 0.31.1",
+ "gimli 0.32.3",
  "indexmap",
  "log",
- "object 0.36.7",
+ "object 0.37.3",
  "postcard",
  "rustc-demangle",
  "serde",
  "serde_derive",
  "smallvec",
  "target-lexicon",
- "wasm-encoder 0.235.0",
- "wasmparser 0.235.0",
+ "wasm-encoder 0.236.1",
+ "wasmparser 0.236.1",
  "wasmprinter",
 ]
 
 [[package]]
 name = "wasmtime-internal-asm-macros"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6775a9b516559716e5710e95a8014ca0adcc81e5bf4d3ad7899d89ae40094d1a"
+checksum = "bba88ddf6dc8d5ed87f51169678d0415412c3d6e81c87f98079fddcc51a03487"
 dependencies = [
  "cfg-if",
 ]
 
 [[package]]
 name = "wasmtime-internal-cache"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "138e33ad4bd120f3b1c77d6d0dcdce0de8239555495befcda89393a40ba5e324"
+checksum = "42b07ff99a0f031b093f3c5932f23054d3b530d84afbcca8fa51d227a9035580"
 dependencies = [
  "anyhow",
  "base64",
@@ -14786,15 +14782,15 @@ dependencies = [
  "serde_derive",
  "sha2 0.10.9",
  "toml 0.8.23",
- "windows-sys 0.59.0",
+ "windows-sys 0.60.2",
  "zstd 0.13.3",
 ]
 
 [[package]]
 name = "wasmtime-internal-cranelift"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ec9ad7565e6a8de7cb95484e230ff689db74a4a085219e0da0cbd637a29c01c"
+checksum = "c49fadc934483c10585f1afb8d58c4bf3dc15201cd6eb53b7b76a8f9490534b2"
 dependencies = [
  "anyhow",
  "cfg-if",
@@ -14803,15 +14799,15 @@ dependencies = [
  "cranelift-entity",
  "cranelift-frontend",
  "cranelift-native",
- "gimli 0.31.1",
+ "gimli 0.32.3",
  "itertools 0.14.0",
  "log",
- "object 0.36.7",
+ "object 0.37.3",
  "pulley-interpreter",
  "smallvec",
  "target-lexicon",
  "thiserror 2.0.18",
- "wasmparser 0.235.0",
+ "wasmparser 0.236.1",
  "wasmtime-environ",
  "wasmtime-internal-math",
  "wasmtime-internal-versioned-export-macros",
@@ -14819,9 +14815,9 @@ dependencies = [
 
 [[package]]
 name = "wasmtime-internal-fiber"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b636ff8b220ebaf29dfe3b23770e4b2bad317b9683e3bf7345e162387385b39"
+checksum = "0cc03add9220e17040ca92ab80b1848d3979877bd78e07e9b35bb86301a82b93"
 dependencies = [
  "anyhow",
  "cc",
@@ -14830,66 +14826,66 @@ dependencies = [
  "rustix",
  "wasmtime-internal-asm-macros",
  "wasmtime-internal-versioned-export-macros",
- "windows-sys 0.59.0",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
 name = "wasmtime-internal-jit-debug"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61d8693995ab3df48e88777b6ee3b2f441f2c4f895ab938996cdac3db26f256c"
+checksum = "869c90438715bfb31491ba4c7fac623b709bb0c547d8cd8ad88a0582a71734c8"
 dependencies = [
  "cc",
- "object 0.36.7",
+ "object 0.37.3",
  "rustix",
  "wasmtime-internal-versioned-export-macros",
 ]
 
 [[package]]
 name = "wasmtime-internal-jit-icache-coherence"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4417e06b7f80baff87d9770852c757a39b8d7f11d78b2620ca992b8725f16f50"
+checksum = "08c279f8d8d8a8948bd27baf78b6baf0da50595eb99b54d7d0c2663f9cca0bfb"
 dependencies = [
  "anyhow",
  "cfg-if",
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
 name = "wasmtime-internal-math"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7710d5c4ecdaa772927fd11e5dc30a9a62d1fc8fe933e11ad5576ad596ab6612"
+checksum = "e1e9a353812b4ab021efb57721b011828440f1157992bbe5021ae1393247839d"
 dependencies = [
  "libm",
 ]
 
 [[package]]
 name = "wasmtime-internal-slab"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6ab22fabe1eed27ab01fd47cd89deacf43ad222ed7fd169ba6f4dd1fbddc53b"
+checksum = "29dbc46600e67cf88b7090ea59c8d51ee719f3fdf307f2edf2bed9167fa47017"
 
 [[package]]
 name = "wasmtime-internal-unwinder"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "307708f302f5dcf19c1bbbfb3d9f2cbc837dd18088a7988747b043a46ba38ecc"
+checksum = "31c155dc3aa5a8b5e56ea09af12a2aed16fcbc7e8cf7981487f525555dda344c"
 dependencies = [
  "anyhow",
  "cfg-if",
  "cranelift-codegen",
  "log",
- "object 0.36.7",
+ "object 0.37.3",
 ]
 
 [[package]]
 name = "wasmtime-internal-versioned-export-macros"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "342b0466f92b7217a4de9e114175fedee1907028567d2548bcd42f71a8b5b016"
+checksum = "c28788a804dee400d0be9b55569d2a71123ca6a586f8005e2c6ef92b77a99d1b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -14898,16 +14894,16 @@ dependencies = [
 
 [[package]]
 name = "wasmtime-internal-winch"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2012e7384c25b91aab2f1b6a1e1cbab9d0f199bbea06cc873597a3f047f05730"
+checksum = "a45fede7b7210174199a3cd3a82ece69f006373dab16c18dfde7443bc10a1e9e"
 dependencies = [
  "anyhow",
  "cranelift-codegen",
- "gimli 0.31.1",
- "object 0.36.7",
+ "gimli 0.32.3",
+ "object 0.37.3",
  "target-lexicon",
- "wasmparser 0.235.0",
+ "wasmparser 0.236.1",
  "wasmtime-environ",
  "wasmtime-internal-cranelift",
  "winch-codegen",
@@ -15025,19 +15021,19 @@ checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 
 [[package]]
 name = "winch-codegen"
-version = "35.0.0"
+version = "36.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "839a334ef7c62d8368dbd427e767a6fbb1ba08cc12ecce19cbb666c10613b585"
+checksum = "0e744234065bde271c2f46dde75e39bea9b12c3f586fb89e7b044c1d6ba59d15"
 dependencies = [
  "anyhow",
  "cranelift-assembler-x64",
  "cranelift-codegen",
- "gimli 0.31.1",
+ "gimli 0.32.3",
  "regalloc2 0.12.2",
  "smallvec",
  "target-lexicon",
  "thiserror 2.0.18",
- "wasmparser 0.235.0",
+ "wasmparser 0.236.1",
  "wasmtime-environ",
  "wasmtime-internal-cranelift",
  "wasmtime-internal-math",
@@ -15650,7 +15646,7 @@ dependencies = [
 [[package]]
 name = "xcm-procedural"
 version = "11.0.2"
-source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3#4fd8081b96595ff1341ba4e7754a21dd8a28bfb8"
+source = "git+https://github.com/duniter/duniter-polkadot-sdk?branch=duniter-substrate-v1.22.3-wasmtime-36#8fe69ceec96eb067856eb5d1d75ab884816e6938"
 dependencies = [
  "Inflector",
  "proc-macro2",
